@@ -1,0 +1,13 @@
+<div class="card h-100 mb-4">
+    <div class="card-header">
+        <h3 [title]="posts.title" [matTooltip]="posts.title">{{posts.title}}</h3>
+    </div>
+    <div class="card-body">
+        <p>{{posts.body}}</p>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+        <button mat-raised-button color="primary">Edit</button>
+        <button mat-raised-button color="warn">Remove</button>
+
+    </div>
+</div>

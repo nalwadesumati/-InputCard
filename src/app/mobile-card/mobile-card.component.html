@@ -1,0 +1,49 @@
+<div class="card shadow-sm mb-3 mobile-card">
+    <div class="available-msg fw-bold" *ngIf="!mobile.isAvailable">Product is Not Available</div>
+
+    <div class="card-body" [class.blur-content]=" !mobile.isAvailable">
+        <div class="row align-items-center">
+            <div class="col-md-3 text-center">
+                <div class="image-container">
+                    <img [src]="mobile.image || 'https://placehold.net/600x600.png' || 'No image Available' "
+                        [alt]="mobile.name" title="mobile.name" class="img-fluid rounded">
+                </div>
+            </div>
+            <div class=" mobileRating col-md-7">
+                <h4 class="fw-bold mb-2">{{mobile.name}}</h4>
+                <span class="badge text-white" [ngClass]="{
+                    'bg-success': mobile.rating > 4,
+                    'bg-warning text-dark': mobile.rating> 3 && mobile.rating <= 4,
+                    'bg-danger': mobile.rating <=3 
+                }">
+                    {{mobile.rating}}
+                </span>
+                <h5 class="text-muted">Features</h5>
+                <ul class="list-group list-group-flush" *ngFor="let feature of mobile.features; trackBy:trackById">
+                    <li class="list-group-item py-1">
+                        {{feature}}
+                    </li>
+                </ul>
+            </div>
+
+            <div class=" mobilePrice col-md-2 text-md-end mt-3">
+                <h3 class="text-primary fw-bold"> {{mobile.price -(mobile.price *20 /100) |
+                    currency:'INR':'symbol':'1.0-0'}}
+                </h3>
+
+                <small class="text-muted">
+                    <del>{{mobile.price | currency:'INR':'symbol':'1.0-0'}}</del>
+                    <span class="text-danger fw-bold mb-2">(20% OFF)</span>
+                </small>
+                <p class="text-success fw-bold" *ngIf="mobile.noOfItems < 10">{{mobile.noOfItems}} left only!!!</p>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button mat-raised-button color="primary" class="mr-3">Buy Now</button>
+            <button mat-raised-button color="accent">Add To Cart</button>
+
+        </div>
+
+    </div>
+</div>
